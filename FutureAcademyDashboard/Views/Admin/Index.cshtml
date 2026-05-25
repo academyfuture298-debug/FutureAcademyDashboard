@@ -1,0 +1,58 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "Dashboard"; }
+
+@section SidebarMenu {
+    <div class="menu-label">Main</div>
+    <a href="/Admin/Index" class="active"><i class="fas fa-home"></i> Dashboard</a>
+
+    <div class="menu-label">Users</div>
+    <a href="/Admin/Students"><i class="fas fa-user-graduate"></i> Students</a>
+    <a href="/Admin/Teachers"><i class="fas fa-chalkboard-teacher"></i> Teachers</a>
+
+    <div class="menu-label">Academic</div>
+    <a href="/Course/Index"><i class="fas fa-book"></i> Courses</a>
+    <a href="/Assignment/Index"><i class="fas fa-tasks"></i> Assignments</a>
+    <a href="/Attendance/Report"><i class="fas fa-clipboard-check"></i> Attendance</a>
+
+    <div class="menu-label">Finance</div>
+    <a href="/Fee/Index"><i class="fas fa-money-bill-wave"></i> Fees</a>
+
+    <div class="menu-label">Other</div>
+    <a href="/Announcement/Index"><i class="fas fa-bullhorn"></i> Announcements</a>
+    <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+}
+
+<div class="page-header">
+    <h4>Admin Dashboard</h4>
+    <p>Manage your academy efficiently.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="stat-card bg-grad-blue">
+            <i class="fas fa-user-graduate stat-icon"></i>
+            <h3>@ViewBag.TotalStudents</h3>
+            <p>Total Students</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-grad-green">
+            <i class="fas fa-chalkboard-teacher stat-icon"></i>
+            <h3>@ViewBag.TotalTeachers</h3>
+            <p>Total Teachers</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-grad-orange">
+            <i class="fas fa-book stat-icon"></i>
+            <h3>@ViewBag.TotalCourses</h3>
+            <p>Total Courses</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-grad-red">
+            <i class="fas fa-users stat-icon"></i>
+            <h3>@ViewBag.TotalEnrollments</h3>
+            <p>Enrollments</p>
+        </div>
+    </div>
+</div>

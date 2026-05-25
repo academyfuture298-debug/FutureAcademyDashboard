@@ -1,0 +1,84 @@
+﻿
+@model FutureAcademyDashboard.Models.CreateCourseViewModel;
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "Add Course"; }
+
+@section SidebarMenu {
+    <div class="menu-label">Courses</div>
+    <a href="/Course/Index"><i class="fas fa-book"></i> All Courses</a>
+    <a href="/Course/Create" class="active"><i class="fas fa-plus"></i> Add Course</a>
+    <div class="menu-label">Other</div>
+    <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+}
+
+<div class="page-header">
+    <h4>Add New Course</h4>
+</div>
+
+<div class="card" style="max-width:650px">
+    <div class="card-body">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Course Name *</label>
+                    <input asp-for="CourseName" class="form-control rounded-3"
+                           placeholder="e.g. Web Development" />
+                    <span asp-validation-for="CourseName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Course Code *</label>
+                    <input asp-for="CourseCode" class="form-control rounded-3"
+                           placeholder="e.g. WD-101" />
+                    <span asp-validation-for="CourseCode" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Description</label>
+                    <textarea asp-for="Description" class="form-control rounded-3"
+                              rows="3" placeholder="Course ke baare mein..."></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Assign Teacher</label>
+                    <select asp-for="TeacherId" class="form-select rounded-3">
+                        <option value="">-- Select Teacher --</option>
+                        @foreach (var t in ViewBag.Teachers as List<FutureAcademyDashboard.Models.User>)
+                        {
+                            <option value="@t.Id">@t.FullName</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Credits</label>
+                    <input asp-for="Credits" type="number"
+                           class="form-control rounded-3" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Monthly Fee (Rs.)</label>
+                    <input asp-for="MonthlyFee" type="number"
+                           class="form-control rounded-3" placeholder="0" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Course Image</label>
+                    <input asp-for="ImageFile" type="file"
+                           class="form-control rounded-3" accept="image/*" />
+                </div>
+                <div class="col-12">
+                    <div class="form-check">
+                        <input asp-for="IsActive" class="form-check-input" type="checkbox" checked />
+                        <label class="form-check-label fw-semibold">Active</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn btn-primary rounded-3 px-4">
+                    <i class="fas fa-save me-2"></i> Create Course
+                </button>
+                <a href="/Course/Index" class="btn btn-outline-secondary rounded-3 px-4">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

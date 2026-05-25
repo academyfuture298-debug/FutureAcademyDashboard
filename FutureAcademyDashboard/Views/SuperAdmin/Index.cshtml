@@ -1,0 +1,53 @@
+﻿@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "Dashboard"; }
+
+@section SidebarMenu {
+    <div class="menu-label">Main</div>
+    <a href="/SuperAdmin/Index" class="active"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="/SuperAdmin/Users"><i class="fas fa-users"></i> All Users</a>
+    <a href="/SuperAdmin/Admins"><i class="fas fa-user-shield"></i> Admins</a>
+    <a href="/User/Index"><i class="fas fa-users"></i> User Management</a>
+    <a href="/User/Create"><i class="fas fa-user-plus"></i> Add User</a>
+
+    <div class="menu-label">Management</div>
+    <a href="/Course/Index"><i class="fas fa-book"></i> Courses</a>
+    <a href="/Announcement/Index"><i class="fas fa-bullhorn"></i> Announcements</a>
+
+    <div class="menu-label">System</div>
+    <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+}
+
+<div class="page-header">
+    <h4>Super Admin Dashboard</h4>
+    <p>Welcome back! Here's what's happening today.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="stat-card bg-grad-blue">
+            <i class="fas fa-users stat-icon"></i>
+            <h3>@ViewBag.TotalUsers</h3>
+            <p>Total Users</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-grad-green">
+            <i class="fas fa-user-graduate stat-icon"></i>
+            <h3>@ViewBag.TotalStudents</h3>
+            <p>Students</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-grad-orange">
+            <i class="fas fa-chalkboard-teacher stat-icon"></i>
+            <h3>@ViewBag.TotalTeachers</h3>
+            <p>Teachers</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card bg-grad-red">
+            <i class="fas fa-book stat-icon"></i>
+            <h3>@ViewBag.TotalCourses</h3>
+            <p>Courses</p>
+        </div>
+    </div>
+</div>

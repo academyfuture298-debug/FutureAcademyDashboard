@@ -1,0 +1,146 @@
+﻿@model List<FutureAcademyDashboard.Models.User>
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = "User Management"; }
+
+@section SidebarMenu {
+    <div class="menu-label">Main</div>
+    @if (User.IsInRole("SuperAdmin"))
+    {
+        <a href="/SuperAdmin/Index"><i class="fas fa-home"></i> Dashboard</a>
+    }
+    else
+    {
+        <a href="/Admin/Index"><i class="fas fa-home"></i> Dashboard</a>
+    }
+
+    <div class="menu-label">Users</div>
+    <a href="/User/Index" class="active"><i class="fas fa-users"></i> All Users</a>
+    <a href="/User/Create"><i class="fas fa-user-plus"></i> Add User</a>
+
+    <div class="menu-label">Other</div>
+    <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+}
+
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h4>User Management</h4>
+        <p>Saare users manage karo</p>
+    </div>
+    <a href="/User/Create" class="btn btn-primary rounded-3">
+        <i class="fas fa-plus me-2"></i> Add User
+    </a>
+</div>
+
+<!-- Filter Tabs -->
+<div class="card mb-4">
+    <div class="card-body p-2">
+        <div class="d-flex gap-2 flex-wrap">
+            @foreach (var role in new[] { "All", "Student", "Teacher", "Admin", "SuperAdmin" })
+            {
+                <a href="/User/Index?role=@role"
+                   class="btn btn-sm @(ViewBag.SelectedRole == role ? "btn-primary" : "btn-outline-secondary") rounded-3">
+                    @role
+                </a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Phone</th>
+                        <th>Joined</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@(u.ProfileImage ?? "/images/avatar.png")"
+                                         class="rounded-circle"
+                                         style="width:42px;height:42px;object-fit:cover" />
+                                    <div>
+                                        <div class="fw-semibold">@u.FullName</div>
+                                        <small class="text-muted">@u.Email</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                @{
+                                    var badgeColor = u.Role switch {
+                                        "SuperAdmin" => "danger",
+                                        "Admin" => "warning",
+                                        "Teacher" => "info",
+                                        _ => "primary"
+                                    };
+                                }
+                                <span class="badge bg-@badgeColor">@u.Role</span>
+                            </td>
+                            <td>@(u.Phone ?? "—")</td>
+                            <td>@u.CreatedDate.ToString("dd MMM yyyy")</td>
+                            <td>
+                                @if (u.IsActive)
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    <a href="/User/Detail/@u.Id"
+                                       class="btn btn-sm btn-outline-info rounded-2"
+                                       title="Detail">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="/User/Edit/@u.Id"
+                                       class="btn btn-sm btn-outline-primary rounded-2"
+                                       title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form asp-action="ToggleActive" asp-route-id="@u.Id"
+                                          method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button class="btn btn-sm @(u.IsActive ? "btn-outline-warning" : "btn-outline-success") rounded-2"
+                                                title="@(u.IsActive ? "Deactivate" : "Activate")">
+                                            <i class="fas fa-@(u.IsActive ? "ban" : "check")"></i>
+                                        </button>
+                                    </form>
+                                    <form asp-action="Delete" asp-route-id="@u.Id"
+                                          method="post" class="d-inline"
+                                          onsubmit="return confirm('Delete karna hai?')">
+                                        @Html.AntiForgeryToken()
+                                        <button class="btn btn-sm btn-outline-danger rounded-2"
+                                                title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                <i class="fas fa-users fa-2x mb-2 d-block"></i>
+                                Koi user nahi mila
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

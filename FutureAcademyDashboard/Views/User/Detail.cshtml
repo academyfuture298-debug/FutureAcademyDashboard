@@ -1,0 +1,107 @@
+﻿@model FutureAcademyDashboard.Models.User
+@{ Layout = "~/Views/Shared/_AdminLayout.cshtml"; ViewBag.Title = Model.FullName; }
+
+@section SidebarMenu {
+    <div class="menu-label">Main</div>
+    <a href="/User/Index" class="active"><i class="fas fa-users"></i> All Users</a>
+    <div class="menu-label">Other</div>
+    <a href="/Account/Logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body p-4">
+                <img src="@(Model.ProfileImage ?? "/images/avatar.png")"
+                     class="rounded-circle mb-3"
+                     style="width:100px;height:100px;object-fit:cover" />
+                <h5 class="fw-bold">@Model.FullName</h5>
+                <p class="text-muted">@Model.Email</p>
+                @{
+                    var badgeColor = Model.Role switch {
+                        "SuperAdmin" => "danger",
+                        "Admin" => "warning",
+                        "Teacher" => "info",
+                        _ => "primary"
+                    };
+                }
+                <span class="badge bg-@badgeColor mb-2">@Model.Role</span><br />
+                <span class="badge @(Model.IsActive ? "bg-success" : "bg-secondary")">
+                    @(Model.IsActive ? "Active" : "Inactive")
+                </span>
+
+                <div class="d-flex gap-2 justify-content-center mt-3">
+                    <a href="/User/Edit/@Model.Id"
+                       class="btn btn-primary btn-sm rounded-3">
+                        <i class="fas fa-edit me-1"></i> Edit
+                    </a>
+                    <form asp-action="ToggleActive" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-sm @(Model.IsActive ? "btn-warning" : "btn-success") rounded-3">
+                            <i class="fas fa-@(Model.IsActive ? "ban" : "check") me-1"></i>
+                            @(Model.IsActive ? "Deactivate" : "Activate")
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">User Information</div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <td class="text-muted" style="width:150px">Username</td>
+                        <td><strong>@Model.Username</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Phone</td>
+                        <td>@(Model.Phone ?? "—")</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Joined</td>
+                        <td>@Model.CreatedDate.ToString("dd MMMM yyyy")</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Last Login</td>
+                        <td>@(Model.LastLogin?.ToString("dd MMM yyyy HH:mm") ?? "Never")</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        @if (Model.Enrollments?.Any() == true)
+        {
+            <div class="card mt-3">
+                <div class="card-header">Enrolled Courses</div>
+                <div class="card-body p-0">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Enrolled Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var e in Model.Enrollments)
+                            {
+                                <tr>
+                                    <td>@e.Course.CourseName</td>
+                                    <td>@e.EnrolledDate.ToString("dd MMM yyyy")</td>
+                                    <td>
+                                        <span class="badge @(e.IsActive ? "bg-success" : "bg-secondary")">
+                                            @(e.IsActive ? "Active" : "Inactive")
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
+</div>
